@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Verity HR - Reporte Oficial de Bugs</title>
+    <style>
+        :root {
+            --bg: #111215; --card: #1a1c23; --text: #e3e5e8; --accent: #ffcc00; --accent-h: #e6b800; --input: #232730; --border: #2f343f;
+        }
+        body {
+            font-family: 'Segoe UI', sans-serif; background-color: var(--bg); color: var(--text); margin: 0; padding: 40px 20px;
+            display: flex; justify-content: center; align-items: center; min-height: 100vh;
+        }
+        .container {
+            background-color: var(--card); border: 2px solid var(--accent); box-shadow: 0 8px 32px rgba(255,204,0,0.1);
+            border-radius: 12px; width: 100%; max-width: 650px; padding: 30px; box-sizing: border-box;
+        }
+        .header { text-align: center; margin-bottom: 30px; border-bottom: 1px solid var(--border); padding-bottom: 20px; }
+        .header h1 { color: var(--accent); margin: 0 0 10px 0; font-size: 28px; text-transform: uppercase; }
+        .header p { margin: 0; color: #9ba1a6; font-size: 14px; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 14px; color: var(--accent); }
+        input[type="text"], select, textarea {
+            width: 100%; padding: 12px; background-color: var(--input); border: 1px solid var(--border);
+            border-radius: 6px; color: var(--text); font-size: 14px; box-sizing: border-box;
+        }
+        input[type="text"]:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 8px rgba(255,204,0,0.2); }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        textarea { resize: vertical; min-height: 100px; }
+        button { width: 100%; padding: 14px; background-color: var(--accent); color: #111; border: none; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; text-transform: uppercase; margin-top: 10px; }
+        button:hover { background-color: var(--accent-h); box-shadow: 0 4px 15px rgba(255,204,0,0.3); }
+        button:disabled { background-color: #555; color: #888; cursor: not-allowed; }
+        @media (max-width: 480px) { .grid-2 { grid-template-columns: 1fr; gap: 0; } }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>🐛 Control de Bugs: Verity HR</h1>
+        <p>Reporta los fallos del .jar de forma estructurada para que el Staff pueda solucionarlos rápido.</p>
+    </div>
+    <form id="bugForm">
+        <div class="grid-2">
+            <div class="form-group">
+                <label for="username">Usuario de Discord / Minecraft</label>
+                <input type="text" id="username" placeholder="Ej: SimonMC" required>
+            </div>
+            <div class="form-group">
+                <label for="launcher">Launcher Utilizado</label>
+                <select id="launcher" required>
+                    <option value="Premium Oficial">Premium Oficial</option>
+                    <option value="TLauncher">TLauncher</option>
+                    <option value="Prism / CurseForge App">Prism / CurseForge App</option>
+                    <option value="Otro">Otro Launcher</option>
+                </select>
+            </div>
+        </div>
+        <div class="grid-2">
+            <div class="form-group">
+                <label for="ram">RAM Asignada</label>
+                <select id="ram" required>
+                    <option value="Menos de 2 GB">Menos de 2 GB</option>
+                    <option value="2 GB a 4 GB">2 GB a 4 GB</option>
+                    <option value="4 GB a 6 GB">4 GB a 6 GB</option>
+                    <option value="Más de 6 GB">Más de 6 GB</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="bugType">Tipo de Fallo</label>
+                <select id="bugType" required>
+                    <option value="Crash">Crash (Se cierra solo)</option>
+                    <option value="Fallo en la IA">Fallo en la IA (Se traba)</option>
+                    <option value="Bug de Textura">Bug de Textura o Modelo</option>
+                    <option value="Mecánica rota">Mecánica rota</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="description">¿Qué pasó exactamente?</label>
+            <textarea id="description" placeholder="Describe el fallo paso a paso..." required></textarea>
+        </div>
+        <button type="submit" id="submitBtn">Enviar Reporte al Staff</button>
+    </form>
+</div>
+
+<script>
+    document.getElementById('bugForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const btn = document.getElementById('submitBtn');
+        btn.disabled = true; btn.textContent = 'Enviando...';
+        
+        const url = "https://discord.com/api/webhooks/1529994406655168683/0mXNhCxeZ7nyzDGl_JVILJX5XelDeAdOh4LfjdqIpSEgNQgjsQME-kvlaNlXiCm6x72W";
+        const username = document.getElementById('username').value;
+        const launcher = document.getElementById('launcher').value;
+        const ram = document.getElementById('ram').value;
+        const bugType = document.getElementById('bugType').value;
+        const description = document.getElementById('description').value;
+
+        const payload = {
+            embeds: [{
+                title: "🐛 ¡NUEVO REPORTE DE BUG DETECTADO!", color: 16763904,
+                fields: [
+                    { name: "👤 Reportado por:", value: username, inline: true },
+                    { name: "💻 Launcher:", value: launcher, inline: true },
+                    { name: "⚡ RAM asignada:", value: ram, inline: true },
+                    { name: "⚠️ Tipo de Bug:", value: bugType, inline: true },
+                    { name: "📝 Descripción:", value: description, inline: false }
+                ],
+                timestamp: new Date().toISOString(), footer: { text: "Verity HR - Control de Bugs" }
+            }]
+        };
+
+        fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        })
+        .then(res => {
+            if (res.ok) {
+                alert('¡Listo, mi pez! Reporte enviado exitosamente al Discord de Verity.');
+                document.getElementById('bugForm').reset();
+            } else {
+                alert('Mano, hubo un problema al conectar con Discord. Verifica los permisos del Webhook.');
+            }
+        })
+        .catch(err => { 
+            alert('Chicharrón detectado en la red.'); 
+        })
+        .finally(() => { btn.disabled = false; btn.textContent = 'Enviar Reporte al Staff'; });
+    });
+</script>
+</body>
+</html>
